@@ -1,0 +1,150 @@
+{
+  "@@locale": "en",
+  "appTitle": "Shikayat",
+  "chooseLanguageTitle": "Choose your language",
+  "chooseLanguageHint": "Tap or speak",
+  "orJustSay": "Or just say: “I want Hindi”",
+  "continueLabel": "Continue",
+  "greeting": "Hello! Say your complaint and we will send it to the right place.",
+  "homeTitle": "Say your complaint",
+  "homeSubtitle": "Any language, just speak",
+  "exampleHint": "Tap and speak, like “no water in the lane for three days”",
+  "myComplaints": "My complaints",
+  "emergencyShortcut": "Emergency? Call 112 now",
+  "listeningTitle": "Listening…",
+  "listeningHint": "Speak calmly. It stops when you pause.",
+  "youSaid": "You said",
+  "again": "Again",
+  "doneSpeaking": "I'm done",
+  "thinkingTitle": "Understanding…",
+  "questionProgress": "Question {current} / {total}",
+  "@questionProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "understood": "Understood",
+  "skipAnswer": "I don't know, continue",
+  "sayAnswer": "Say your answer",
+  "summaryEyebrow": "Listen once",
+  "departmentLabel": "Department",
+  "placeLabel": "Place",
+  "sinceLabel": "Since",
+  "formalLabel": "Formal complaint",
+  "noLabel": "No",
+  "yesSend": "Yes, send",
+  "orSayYesNo": "Or say “yes” / “no”",
+  "savedTitle": "Your complaint is ready!",
+  "savedBody": "Saved on this phone. Send it on the portal yourself — we will keep you posted. Shikayat does not file it for you.",
+  "numberLabel": "Number",
+  "portalLabel": "Portal",
+  "remindOn": "We will remind you by {date}",
+  "@remindOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "copyLabel": "Copy",
+  "openPortal": "Open portal",
+  "doneLabel": "Done",
+  "filterAll": "All",
+  "filterOpen": "Open",
+  "filterResolved": "Resolved",
+  "askStatus": "Ask: “What happened to my complaint?”",
+  "appeal": "Appeal",
+  "notNow": "Not now",
+  "yesAppeal": "Yes, appeal",
+  "appealQuestion": "Appeal to a senior officer?",
+  "emergencyTitle": "This looks like an emergency",
+  "emergencyBody": "Do not wait on a complaint. Call for help now.",
+  "call112": "Call 112",
+  "fire101": "101 Fire",
+  "ambulance108": "108 Ambulance",
+  "women1091": "1091 Women",
+  "notEmergency": "This is not an emergency. Go back",
+  "demoTitle": "Demo",
+  "demoBody": "Sample complaints stay on this phone. +21 days shows the overdue appeal.",
+  "advanceClock": "+21 days",
+  "clockNow": "Demo clock: +{days} days",
+  "@clockNow": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "pleaseRepeat": "Please say that again",
+  "copied": "Copied",
+  "statusFiled": "Filed",
+  "statusInProgress": "In progress",
+  "statusOverdue": "Overdue",
+  "statusAppealed": "Appealed",
+  "statusResolved": "Resolved",
+  "today": "Today",
+  "daysAgo": "{count} days ago",
+  "@daysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "waitingReply": "Waiting for a response",
+  "sentToEngineer": "Sent to the engineer",
+  "noReplyDays": "No reply for {count} days",
+  "@noReplyDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "appealDraft": "Appeal draft",
+  "timelineFiled": "Complaint filed",
+  "timelineNoUpdate": "No update from the department",
+  "timelineOverdue": "Deadline passed",
+  "replay": "Play again",
+  "sample": "Sample",
+  "categoryWater": "No water",
+  "categorySanitation": "Garbage",
+  "categoryRoads": "Road",
+  "categoryStreetlights": "Streetlight",
+  "categoryDrainage": "Drainage",
+  "categoryElectricity": "Electricity",
+  "categoryRation": "Ration card",
+  "categoryAadhaar": "Aadhaar",
+  "categoryPension": "Pension",
+  "categoryPolice": "Police",
+  "categoryOther": "Other",
+  "notSaid": "Not said yet",
+  "statusAnswer": "{title}. Status: {status}. {detail}",
+  "@statusAnswer": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "noComplaints": "You have no complaints yet.",
+  "languageSpoken": "{name}",
+  "@languageSpoken": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
+}

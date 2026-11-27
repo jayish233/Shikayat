@@ -1,0 +1,207 @@
+{
+  "rules": [
+    {
+      "category": "water_supply",
+      "department": "Municipal water department",
+      "department_local": {
+        "hi": "नगर निगम जल विभाग",
+        "en": "Municipal water department",
+        "ta": "நகராட்சி நீர் துறை",
+        "bn": "পৌর জল বিভাগ",
+        "mr": "नगरपालिका जल विभाग",
+        "te": "మున్సిపల్ నీటి విభాగం"
+      },
+      "portal": "municipal",
+      "portal_url": "https://pgportal.gov.in/",
+      "portal_name": "CPGRAMS",
+      "sla_days": 21,
+      "hints": [
+        {
+          "match": ["rohini", "delhi", "रोहिणी", "दिल्ली", "new delhi"],
+          "department": "Delhi Jal Board",
+          "department_local": {
+            "hi": "दिल्ली जल बोर्ड",
+            "en": "Delhi Jal Board",
+            "ta": "டெல்லி ஜல் போர்டு",
+            "bn": "দিল্লি জল বোর্ড",
+            "mr": "दिल्ली जल मंडळ",
+            "te": "ఢిల్లీ జల్ బోర్డు"
+          },
+          "portal": "municipal",
+          "portal_url": "https://djb.gov.in/",
+          "portal_name": "DJB"
+        }
+      ]
+    },
+    {
+      "category": "sanitation",
+      "department": "Municipal sanitation department",
+      "department_local": {
+        "hi": "स्वच्छता विभाग",
+        "en": "Municipal sanitation department",
+        "ta": "தூய்மைத் துறை",
+        "bn": "পরিচ্ছন্নতা বিভাগ",
+        "mr": "स्वच्छता विभाग",
+        "te": "పారిశుద్ధ్య విభాగం"
+      },
+      "portal": "municipal",
+      "portal_url": "https://pgportal.gov.in/",
+      "portal_name": "CPGRAMS",
+      "sla_days": 21,
+      "hints": []
+    },
+    {
+      "category": "roads",
+      "department": "Municipal roads department",
+      "department_local": {
+        "hi": "सड़क विभाग",
+        "en": "Municipal roads department",
+        "ta": "சாலைத் துறை",
+        "bn": "সড়ক বিভাগ",
+        "mr": "रस्ते विभाग",
+        "te": "రోడ్ల విభాగం"
+      },
+      "portal": "municipal",
+      "portal_url": "https://pgportal.gov.in/",
+      "portal_name": "CPGRAMS",
+      "sla_days": 21,
+      "hints": []
+    },
+    {
+      "category": "streetlights",
+      "department": "Municipal street lighting",
+      "department_local": {
+        "hi": "स्ट्रीटलाइट विभाग",
+        "en": "Municipal street lighting",
+        "ta": "தெருவிளக்குத் துறை",
+        "bn": "রাস্তার আলো বিভাগ",
+        "mr": "पथदिवा विभाग",
+        "te": "వీధి దీపాల విభాగం"
+      },
+      "portal": "municipal",
+      "portal_url": "https://pgportal.gov.in/",
+      "portal_name": "CPGRAMS",
+      "sla_days": 21,
+      "hints": []
+    },
+    {
+      "category": "drainage",
+      "department": "Municipal drainage department",
+      "department_local": {
+        "hi": "जल निकासी विभाग",
+        "en": "Municipal drainage department",
+        "ta": "வடிகால் துறை",
+        "bn": "নিকাশি বিভাগ",
+        "mr": "नाली विभाग",
+        "te": "డ్రైనేజీ విభాగం"
+      },
+      "portal": "municipal",
+      "portal_url": "https://pgportal.gov.in/",
+      "portal_name": "CPGRAMS",
+      "sla_days": 21,
+      "hints": []
+    },
+    {
+      "category": "electricity",
+      "department": "State electricity department",
+      "department_local": {
+        "hi": "विद्युत विभाग",
+        "en": "State electricity department",
+        "ta": "மின்சாரத் துறை",
+        "bn": "বিদ্যুৎ বিভাগ",
+        "mr": "वीज विभाग",
+        "te": "విద్యుత్ విభాగం"
+      },
+      "portal": "state",
+      "portal_url": "https://pgportal.gov.in/",
+      "portal_name": "CPGRAMS",
+      "sla_days": 21,
+      "hints": []
+    },
+    {
+      "category": "ration",
+      "department": "Food and Civil Supplies",
+      "department_local": {
+        "hi": "खाद्य एवं आपूर्ति विभाग",
+        "en": "Food and Civil Supplies",
+        "ta": "உணவு வழங்கல் துறை",
+        "bn": "খাদ্য ও সরবরাহ বিভাগ",
+        "mr": "अन्न व नागरी पुरवठा",
+        "te": "ఆహార సరఫరా విభాగం"
+      },
+      "portal": "state",
+      "portal_url": "https://pgportal.gov.in/",
+      "portal_name": "CPGRAMS",
+      "sla_days": 21,
+      "hints": []
+    },
+    {
+      "category": "aadhaar",
+      "department": "UIDAI",
+      "department_local": {
+        "hi": "यूआईडीएआई",
+        "en": "UIDAI",
+        "ta": "UIDAI",
+        "bn": "UIDAI",
+        "mr": "UIDAI",
+        "te": "UIDAI"
+      },
+      "portal": "CPGRAMS",
+      "portal_url": "https://pgportal.gov.in/",
+      "portal_name": "CPGRAMS",
+      "sla_days": 21,
+      "hints": []
+    },
+    {
+      "category": "pension",
+      "department": "Social welfare department",
+      "department_local": {
+        "hi": "समाज कल्याण विभाग",
+        "en": "Social welfare department",
+        "ta": "சமூக நலத் துறை",
+        "bn": "সমাজকল্যাণ বিভাগ",
+        "mr": "समाजकल्याण विभाग",
+        "te": "సంక్షేమ విభాగం"
+      },
+      "portal": "state",
+      "portal_url": "https://pgportal.gov.in/",
+      "portal_name": "CPGRAMS",
+      "sla_days": 21,
+      "hints": []
+    },
+    {
+      "category": "police",
+      "department": "Local police (non-emergency)",
+      "department_local": {
+        "hi": "स्थानीय पुलिस",
+        "en": "Local police (non-emergency)",
+        "ta": "உள்ளூர் காவல்",
+        "bn": "স্থানীয় পুলিশ",
+        "mr": "स्थानिक पोलीस",
+        "te": "స్థానిక పోలీసులు"
+      },
+      "portal": "state",
+      "portal_url": "https://pgportal.gov.in/",
+      "portal_name": "CPGRAMS",
+      "sla_days": 21,
+      "hints": []
+    },
+    {
+      "category": "other",
+      "department": "Public grievance portal",
+      "department_local": {
+        "hi": "लोक शिकायत पोर्टल",
+        "en": "Public grievance portal",
+        "ta": "பொது குறைதீர்ப்பு",
+        "bn": "জনঅভিযোগ পোর্টাল",
+        "mr": "लोकतक्रार पोर्टल",
+        "te": "ప్రజా ఫిర్యాదు పోర్టల్"
+      },
+      "portal": "CPGRAMS",
+      "portal_url": "https://pgportal.gov.in/",
+      "portal_name": "CPGRAMS",
+      "sla_days": 21,
+      "hints": []
+    }
+  ]
+}
