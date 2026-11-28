@@ -19,7 +19,13 @@ export type Body = Record<string, unknown>;
 /** Shared entry point: CORS preflight, JSON body parsing, and a catch-all that never leaks details. */
 export function serve(name: string, handler: (req: Request, body: Body) => Promise<Response>) {
   Deno.serve(async (req) => {
-    if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+    if (req.method === "OPTIONS") {
+      // The web app's supabase-js may send extra x-* headers; allow whatever the preflight asks for.
+      const asked = req.headers.get("Access-Control-Request-Headers");
+      return new Response("ok", {
+        headers: { ...corsHeaders, ...(asked ? { "Access-Control-Allow-Headers": asked } : {}) },
+      });
+    }
     let body: Body = {};
     if (req.method === "POST") {
       try {

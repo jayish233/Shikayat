@@ -1,0 +1,20 @@
+# Secrets never enter a build context.
+**/.env
+**/*.env
+!**/.env.example
+dart_defines.json
+supabase/.temp/
+
+# Not needed to build the web app.
+.git/
+build/
+.dart_tool/
+.idea/
+android/
+ios/
+linux/
+macos/
+windows/
+test/
+supabase/
+Shikayat*.html

@@ -63,6 +63,33 @@ supabase secrets set SARVAM_API_KEY=... LLM_API_KEY=...
 supabase functions deploy <name>
 ```
 
+## Task: judge startup checklist (28 Nov 2026)
+
+Judges clone the public repo and run `docker compose up`. They then open the published port in a browser. If that page is not the Shikayat main screen, the build stops. Fix the open items below. Do not commit `dart_defines.json`, `supabase/functions/.env`, or any service-role key.
+
+Checked against https://github.com/jayish233/Shikayat. Items 2–5 fixed locally on 28 Nov 2026; push to GitHub so the public repo matches:
+
+| # | Rule | Status |
+|---|---|---|
+| 1 | GitHub project is public | Pass. `visibility: PUBLIC`. |
+| 2 | Root `docker-compose.yml`, one command starts the app | Pass (28 Nov). `docker compose up` builds and serves the Flutter web app (`web` service, `docker/web.Dockerfile`, nginx) and also starts the local Supabase stack (`supabase` service). |
+| 3 | A published port shows the app, not a default server page | Pass (28 Nov). `web` publishes `3000:3000`; `http://localhost:3000` shows the language screen, then home. Unknown paths also return the app (SPA fallback), never an nginx page. |
+| 4 | Main screen with no secret keys | Pass (28 Nov). Tested from a clean clone with no `.env` and no keys: language and home screens load in Chrome with zero console errors, in offline demo mode (on-device speech, local extractor, sample complaints). Functions answer `not_configured` without Sarvam/LLM keys. |
+| 5 | `.env.example`, and the app starts with no `.env` | Pass (28 Nov). Root `.env.example` lists `SARVAM_API_KEY`, `LLM_API_KEY`, `SUPABASE_URL`, `SUPABASE_ANON_KEY` (plus optional `LLM_BASE_URL`, `LLM_MODEL`). Compose and the UI start without a `.env`. |
+| 6 | About 300 lines of hackathon code, not a starter template | Pass. `lib/` is about 3,900 lines of Dart across 45 files, plus the Edge Functions and migrations. |
+
+**Do this:**
+
+1. Serve the real app from Docker on port 3000 (`ports: - "3000:3000"`). `http://localhost:3000` must be the Shikayat language / home screen, not the Flutter demo counter, not Supabase Studio, and not an nginx welcome page.
+2. That screen must come up when `SARVAM_API_KEY` and `LLM_API_KEY` are unset. Keep the on-device speech fallback and the local complaint extractor. Do not block startup on those keys.
+3. Add a root `.env.example` with placeholder names only (`SARVAM_API_KEY=`, `LLM_API_KEY=`, `SUPABASE_URL=`, `SUPABASE_ANON_KEY=`). The stack and the UI must still start if the judge never copies it to `.env`.
+4. Keep `docker compose up` as the only command a judge needs. Phone `flutter run` can stay documented for the live demo, but it cannot be required for the port check.
+5. Update the README "Run with Docker" section so the first instruction is `docker compose up` and then open `http://localhost:3000`.
+
+**Status: done 28 Nov 2026** (verified from a clean clone; see README "Run with Docker").
+
+**Done when:** from a clean clone, with no `.env` and no API keys, `docker compose up` prints that the app is on port 3000, and that URL shows the Shikayat main screen.
+
 ## Coding conventions
 - Feature-first folders; each feature has `view/`, `controller/` (Riverpod Notifier), `widgets/`.
 - Use shared design-system widgets from `lib/core/widgets/` — don't hand-style buttons/cards per screen.

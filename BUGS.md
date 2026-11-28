@@ -23,7 +23,8 @@ Regression tests: `test/bugs_test.dart`.
 | 3 | Remote write errors swallowed | Also: `newLocalId()` wasn't a UUID, so **every** remote insert failed; and a naive retry would duplicate events | `newLocalId()` is UUID v4. `ResilientComplaintRepository` keeps a FIFO retry queue (ordered, drops only permanent SQLSTATE 22/23/42 errors). Remote writes made idempotent: save = one `upsert(ignoreDuplicates)` + DB trigger logs the filed event; appeal = atomic `record_appeal` RPC (migration `20261129000000_idempotent_sync.sql`) |
 | 4 | `_since` parsing | No left word boundary: `fifteen days` → **"3 days"**, `anek din` → **"1 day"** (invented facts). `महीने` (common long-ī spelling) never matched. Marathi got Hindi units | Lookbehind boundary, `मह[िी]न`, `दिवस`/`आठवड`, per-language unit table (hi, mr) |
 | 5 | `isSkipPhrase` false positives | `contains` (e.g. `জানি নামটা` "I know the name" ⊃ `জানি না`) | Uses `Words`; `parseConfirm` too (`नहीं होगा` no longer counts `हो` as yes) |
-| 6 | `copyWith` subset | Intentional | Documented: only status/appeal change after filing |
+| 6 | `languageFromSpeech` false positives | `contains` matches language names as substrings (e.g. "बंगाली" may match `bn` trigger) | Use `Words` class for whole-word matching, consistent with Bug 5 fix |
+| 7 | `copyWith` subset | Intentional | Documented: only status/appeal change after filing |
 
 ### Still open
 - Ta/bn/te local complaints get English duration units from the offline analyzer.

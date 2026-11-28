@@ -19,7 +19,8 @@ export function parseJsonObject(text: unknown): Json | null {
 export async function chatJson(system: string, user: unknown, timeoutMs = 15_000): Promise<Json | null> {
   const key = Deno.env.get("LLM_API_KEY");
   if (!key) return null;
-  const base = Deno.env.get("LLM_BASE_URL") ?? "https://api.openai.com/v1";
+  // Providers document the base URL with and without a trailing slash; "//chat/completions" 404s.
+  const base = (Deno.env.get("LLM_BASE_URL") ?? "https://api.openai.com/v1").replace(/\/+$/, "");
   try {
     const res = await fetch(`${base}/chat/completions`, {
       method: "POST",

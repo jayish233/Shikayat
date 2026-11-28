@@ -1,7 +1,7 @@
-import 'dart:io';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:speech_to_text/speech_to_text.dart';
+
+import '../core/runtime.dart';
 
 final sttServiceProvider = Provider<SttService>((ref) => DeviceSttService());
 
@@ -28,7 +28,7 @@ class DeviceSttService extends SttService {
     required void Function(String partial, double amplitude) onPartial,
     required void Function(String transcript) onFinal,
   }) async {
-    if (Platform.environment['FLUTTER_TEST'] == 'true') return false;
+    if (isFlutterTest) return false;
     try {
       _ready = _ready || await _speech.initialize();
       if (!_ready) return false;

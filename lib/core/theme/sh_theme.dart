@@ -1,7 +1,7 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+
+import '../runtime.dart';
 
 abstract final class ShColors {
   static const background = Color(0xFFFFFFFF);
@@ -54,7 +54,7 @@ ThemeData shTheme(String locale) {
       ),
     ),
   );
-  if (Platform.environment['FLUTTER_TEST'] == 'true') return base;
+  if (isFlutterTest) return base;
   final textTheme = switch (locale) {
     'ta' => GoogleFonts.notoSansTamilTextTheme(base.textTheme),
     'bn' => GoogleFonts.notoSansBengaliTextTheme(base.textTheme),

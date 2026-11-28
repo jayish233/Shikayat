@@ -9,6 +9,7 @@ const MAX_TRANSCRIPT = 2000;
 const MAX_ANSWER = 500;
 
 serve("analyze-complaint", async (req, body) => {
+  if (!Deno.env.get("LLM_API_KEY")) return envelope(null, "not_configured", 503); // app falls back to its on-device analyzer
   const client = userClient(req);
   if (!client) return envelope(null, "unauthorized", 401);
 

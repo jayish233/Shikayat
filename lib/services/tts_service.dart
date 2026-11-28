@@ -1,7 +1,7 @@
-import 'dart:io';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_tts/flutter_tts.dart';
+
+import '../core/runtime.dart';
 
 final ttsServiceProvider = Provider<TtsService>((ref) => TtsService());
 
@@ -9,7 +9,7 @@ class TtsService {
   FlutterTts? _tts;
 
   Future<void> speak(String text, String language, {void Function()? onDone}) async {
-    if (text.trim().isEmpty || Platform.environment['FLUTTER_TEST'] == 'true') {
+    if (text.trim().isEmpty || isFlutterTest) {
       onDone?.call();
       return;
     }

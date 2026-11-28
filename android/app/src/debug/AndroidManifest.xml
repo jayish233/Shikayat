@@ -4,4 +4,7 @@
          to allow setting breakpoints, to provide hot reload, etc.
     -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Debug only: lets `flutter run` reach the local Docker stack over plain http://.
+         Release builds use the hosted https:// project and keep cleartext blocked. -->
+    <application android:usesCleartextTraffic="true"/>
 </manifest>

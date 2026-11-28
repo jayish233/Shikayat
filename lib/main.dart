@@ -46,6 +46,17 @@ class ShikayatApp extends ConsumerWidget {
             GlobalCupertinoLocalizations.delegate,
           ],
           routerConfig: router,
+          // Phone-first UI: in a wide browser window (judges open the web build), keep a
+          // phone-width column instead of stretching cards across the screen. No-op on phones.
+          builder: (context, child) => ColoredBox(
+            color: ShColors.muted,
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 480),
+                child: child,
+              ),
+            ),
+          ),
         );
       },
     );

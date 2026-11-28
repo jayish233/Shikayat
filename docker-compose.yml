@@ -1,0 +1,43 @@
+# One command for judges, from the repo root:  docker compose up   ->  open http://localhost:3000
+#
+#   web       the Shikayat app (Flutter web build) on port 3000. Needs no keys: without them it runs in
+#             offline demo mode (on-device speech, local complaint extractor, bundled routing).
+#   supabase  the local Supabase stack defined in supabase/ (Postgres, Auth, Storage, Edge Functions),
+#             started by the Supabase CLI; applies supabase/migrations/ + seed.sql on first start.
+#
+# Optional: copy .env.example to .env. Compose reads it automatically; nothing here requires it.
+services:
+  web:
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
+      args:
+        SUPABASE_URL: ${SUPABASE_URL:-}
+        SUPABASE_ANON_KEY: ${SUPABASE_ANON_KEY:-}
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+  supabase:
+    build: ./docker
+    init: true
+    # The CLI starts the stack's containers on the host's Docker and bind-mounts supabase/functions
+    # by absolute path, so the repo must sit at the same path inside this container as on the host.
+    working_dir: ${PWD}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ${PWD}:${PWD}
+      # `supabase link` (used for hosted deploys) writes the hosted service versions to supabase/.temp,
+      # and the CLI then pins local images to them; hosted versions aren't always published as images.
+      # Hide that folder here so every machine runs the same default images a clean clone gets.
+      # The host's supabase/.temp is untouched.
+      - type: tmpfs
+        target: ${PWD}/supabase/.temp
+    environment:
+      SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+    extra_hosts:
+      - host.docker.internal:host-gateway # Linux; Docker Desktop provides it already
+    stop_grace_period: 60s

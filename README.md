@@ -57,6 +57,29 @@ flutter run --dart-define=SUPABASE_URL=... --dart-define=SUPABASE_ANON_KEY=...
 
 With no keys, the app still runs the demo on the phone: on-device speech, the local extractor, bundled routing in `assets/config/routing.json`, and the three sample complaints.
 
+## Run with Docker
+
+```bash
+docker compose up
+```
+
+Then open **http://localhost:3000**. That is the Shikayat app (language screen, then home). Run the command from the repo root with Docker running. No `.env` and no API keys are needed: without them the app runs in offline demo mode with on-device speech, the local complaint extractor, bundled routing, and three sample complaints. The first start takes a few minutes, because it builds the web app and pulls the Supabase images.
+
+The same command also starts the local Supabase stack from `supabase/` (Postgres, Auth, Storage, the five Edge Functions). It applies `supabase/migrations/` and `supabase/seed.sql` on first start. `docker compose down` stops everything and keeps the data.
+
+**Optional keys.** Copy `.env.example` to `.env` (git-ignored):
+- `SARVAM_API_KEY` and `LLM_API_KEY` turn on cloud speech and LLM analysis in the functions.
+- `SUPABASE_URL` and `SUPABASE_ANON_KEY` point the web app at a backend. For the local stack that is `http://127.0.0.1:54321` and the **Publishable** key the `supabase` service prints. Run `docker compose up --build` after changing them.
+- Never put a service-role or secret key in `.env`.
+
+**Phone (live demo).** Speech and the mic work best on a device:
+
+```bash
+flutter run --dart-define-from-file=dart_defines.json
+```
+
+`dart_defines.json` (git-ignored) holds `SUPABASE_URL` and `SUPABASE_ANON_KEY`. On the Android emulator use `http://10.0.2.2:54321`; on a physical phone use your computer's LAN IP. Without it, the app still runs in offline demo mode.
+
 ## Repo map
 
 - `lib/features/` — language pick, recording, complaint flow, my complaints, appeal, demo
