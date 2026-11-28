@@ -1,8 +1,8 @@
-# Shikayat
+# Bolseva
 
 **Bolo apni shikayat. Hum sahi jagah pahunchayenge.**
 
-Shikayat is a voice-first app for civic complaints in India. A person speaks a problem in their own language — water, garbage, roads, streetlights, ration card, Aadhaar, pension — and the app turns that speech into a formal complaint, names the department that should receive it, and keeps a record they can ask about later.
+Bolseva is a voice-first app for civic complaints in India. A person speaks a problem in their own language — water, garbage, roads, streetlights, ration card, Aadhaar, pension — and the app turns that speech into a formal complaint, names the department that should receive it, and keeps a record they can ask about later.
 
 Built for the Scaler × Wispr Flow “India Runs on Voice” hackathon, civic services track.
 
@@ -10,7 +10,7 @@ Built for the Scaler × Wispr Flow “India Runs on Voice” hackathon, civic se
 
 Most people who need to complain never do. The office is unclear, the form is long and in English, and after filing there is no simple way to know what happened. Appealing is a second confusing process, so they stop.
 
-Shikayat treats speech as the form. The person talks the way they would in a voice note. The app listens, asks only for what is still missing, and writes the formal version for them. It does not guess a lane, a date, or a fact they never said. It does not file the complaint on a government portal. It prepares a portal-ready complaint, a reference ID, and a link, and the person sends it themselves.
+Bolseva treats speech as the form. The person talks the way they would in a voice note. The app listens, asks only for what is still missing, and writes the formal version for them. It does not guess a lane, a date, or a fact they never said. It does not file the complaint on a government portal. It prepares a portal-ready complaint, a reference ID, and a link, and the person sends it themselves.
 
 The same idea covers what happens after filing. They can ask “meri shikayat ka kya hua?” and hear the status. If nothing has moved for 21 days, the app drafts an appeal that cites the original reference ID, the date, and the department.
 
@@ -40,9 +40,9 @@ Fire / crime in progress / medical → stop, call 112
 3. **Understand it.** The transcript becomes a structured complaint: category, place, how long it has been going on, urgency, department, and portal (municipal, state, or CPGRAMS). “Hamari gali mein teen din se paani nahi aa raha, Rohini sector 7” becomes a water complaint for Delhi Jal Board, three days, Rohini Sector 7. A place the person did not say is left blank and asked for.
 4. **Ask what is missing.** Up to three short spoken questions. For that water example the app asks whether the whole lane is dry or only their home. “Pata nahi” skips that question. The answer is added to the complaint in their words.
 5. **Read it back.** The app speaks a summary: which department, what is wrong, where, and since when. “Haan”, “theek hai”, or “yes” saves it. “Nahi” returns to the mic.
-6. **Hand it over.** The success screen shows a reference ID shaped like `SHK-261127-0042`, the formal complaint in English and in their language, **Copy**, and **Open portal**. The copy says the complaint is saved here and they send it on the portal. Shikayat does not submit it.
+6. **Hand it over.** The success screen shows a reference ID shaped like `SHK-261127-0042`, the formal complaint in English and in their language, **Copy**, and **Open portal**. The copy says the complaint is saved here and they send it on the portal. Bolseva does not submit it.
 7. **Check later.** My complaints lists each item with a status: filed, in progress, overdue, appealed, or resolved. A mic on that screen answers “what happened to my complaint?” from that list.
-8. **Appeal.** A complaint is due 21 days after it is saved. The hidden demo (long-press the Shikayat wordmark, then **+21 days**) moves the clock forward so this can be shown without waiting. The appeal names the original reference ID, the filing date, and the department. “Haan” saves it. “Not now” leaves the complaint as it is.
+8. **Appeal.** A complaint is due 21 days after it is saved. The hidden demo (long-press the Bolseva name, then **+21 days**) moves the clock forward so this can be shown without waiting. The appeal names the original reference ID, the filing date, and the department. “Haan” saves it. “Not now” leaves the complaint as it is.
 
 **Emergencies are not complaints.** If the person describes a fire, a crime in progress, or a medical emergency, the flow stops. The screen says to call **112**, with buttons for 101 (fire), 108 (ambulance), and 1091 (women). Nothing is saved as a grievance.
 
@@ -100,7 +100,7 @@ From the repo root, with Docker running:
 docker compose up
 ```
 
-Then open **http://localhost:3000**. You should see the Shikayat language screen, then the home screen with the mic. No `.env` file and no API keys are required. The app runs in offline demo mode: on-device speech in the browser where the browser allows it, the local complaint extractor, bundled routing, and three sample complaints.
+Then open **http://localhost:3000**. You should see the Bolseva language screen, then the home screen with the mic. No `.env` file and no API keys are required. The app runs in offline demo mode: on-device speech in the browser where the browser allows it, the local complaint extractor, bundled routing, and three sample complaints.
 
 The first start takes a few minutes. It builds the web app and pulls the Supabase images. The same command starts Postgres, Auth, Storage, and the five Edge Functions from `supabase/`, and applies `supabase/migrations/` and `supabase/seed.sql` the first time. `docker compose down` stops the stack and keeps the data.
 

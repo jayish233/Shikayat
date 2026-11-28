@@ -10,7 +10,7 @@ class AppLocalizationsBn extends AppLocalizations {
   AppLocalizationsBn([String locale = 'bn']) : super(locale);
 
   @override
-  String get appTitle => 'Shikayat';
+  String get appTitle => 'Bolseva';
 
   @override
   String get chooseLanguageTitle => 'আপনার ভাষা বাছুন';
@@ -105,7 +105,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get savedBody =>
-      'এই ফোনে সেভ হয়েছে। পোর্টালে আপনি পাঠান। Shikayat নিজে দাখিল করে না।';
+      'এই ফোনে সেভ হয়েছে। পোর্টালে আপনি পাঠান। Bolseva নিজে দাখিল করে না।';
 
   @override
   String get numberLabel => 'নম্বর';

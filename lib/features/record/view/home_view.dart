@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/theme/sh_theme.dart';
 import '../../../core/widgets/mic_button.dart';
+import '../../../core/widgets/sh_logo.dart';
 import '../../../core/widgets/sh_button.dart';
 import '../../../core/widgets/speak_bar.dart';
 import '../../../services/complaint_repository.dart';
@@ -34,10 +35,7 @@ class HomeView extends ConsumerWidget {
                 children: [
                   Row(
                     children: [
-                      GestureDetector(
-                        onLongPress: () => context.go('/demo'),
-                        child: Text(l10n.appTitle, style: ShText.h2.copyWith(color: ShColors.primary)),
-                      ),
+                      ShLogo(onLongPress: () => context.go('/demo')),
                       const Spacer(),
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),

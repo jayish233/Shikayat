@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/sh_theme.dart';
 import '../../../core/widgets/mic_button.dart';
+import '../../../core/widgets/sh_logo.dart';
 import '../../../core/widgets/sh_button.dart';
 import '../../../core/widgets/sh_card.dart';
 import '../../../core/l10n/app_localizations.dart';
@@ -84,10 +85,7 @@ class _LanguageViewState extends ConsumerState<LanguageView> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              GestureDetector(
-                onLongPress: () => context.go('/demo'),
-                child: Text(l10n.appTitle, style: ShText.h2.copyWith(color: ShColors.primary)),
-              ),
+              ShLogo(onLongPress: () => context.go('/demo')),
               const SizedBox(height: 12),
               Text(l10n.chooseLanguageTitle, style: ShText.display),
               const SizedBox(height: 8),

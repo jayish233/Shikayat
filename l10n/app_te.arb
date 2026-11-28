@@ -1,6 +1,6 @@
 {
   "@@locale": "te",
-  "appTitle": "Shikayat",
+  "appTitle": "Bolseva",
   "chooseLanguageTitle": "మీ భాషను ఎంచుకోండి",
   "chooseLanguageHint": "నొక్కండి లేదా మాట్లాడండి",
   "orJustSay": "లేదా చెప్పండి: “నాకు తెలుగు కావాలి”",
@@ -30,7 +30,7 @@
   "yesSend": "అవును, పంపండి",
   "orSayYesNo": "లేదా “అవును” / “వద్దు” అని చెప్పండి",
   "savedTitle": "ఫిర్యాదు సిద్ధం!",
-  "savedBody": "ఈ ఫోన్‌లో సేవ్ అయింది. పోర్టల్‌లో మీరే పంపండి. Shikayat మీ తరపున దాఖలు చేయదు.",
+  "savedBody": "ఈ ఫోన్‌లో సేవ్ అయింది. పోర్టల్‌లో మీరే పంపండి. Bolseva మీ తరపున దాఖలు చేయదు.",
   "numberLabel": "నంబర్",
   "portalLabel": "పోర్టల్",
   "remindOn": "{date} లోగా గుర్తు చేస్తాం",

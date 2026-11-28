@@ -10,7 +10,7 @@ class AppLocalizationsTa extends AppLocalizations {
   AppLocalizationsTa([String locale = 'ta']) : super(locale);
 
   @override
-  String get appTitle => 'Shikayat';
+  String get appTitle => 'Bolseva';
 
   @override
   String get chooseLanguageTitle => 'உங்கள் மொழியைத் தேர்வு செய்யுங்கள்';
@@ -106,7 +106,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get savedBody =>
-      'இந்த தொலைபேசியில் சேமிக்கப்பட்டது. போர்ட்டலில் நீங்களே அனுப்புங்கள். Shikayat உங்களுக்காக தாக்கல் செய்யாது.';
+      'இந்த தொலைபேசியில் சேமிக்கப்பட்டது. போர்ட்டலில் நீங்களே அனுப்புங்கள். Bolseva உங்களுக்காக தாக்கல் செய்யாது.';
 
   @override
   String get numberLabel => 'எண்';

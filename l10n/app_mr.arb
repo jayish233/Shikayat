@@ -1,6 +1,6 @@
 {
   "@@locale": "mr",
-  "appTitle": "शिकायत",
+  "appTitle": "Bolseva",
   "chooseLanguageTitle": "तुमची भाषा निवडा",
   "chooseLanguageHint": "टॅप करा किंवा बोला",
   "orJustSay": "किंवा बोला: “मला मराठी हवी”",
@@ -30,7 +30,7 @@
   "yesSend": "होय, पाठवा",
   "orSayYesNo": "किंवा बोला “होय” / “नाही”",
   "savedTitle": "तक्रार तयार आहे!",
-  "savedBody": "या फोनवर सेव्ह झाली. पोर्टलवर तुम्ही पाठवा. शिकायत तुमच्यावतीने दाखल करत नाही.",
+  "savedBody": "या फोनवर सेव्ह झाली. पोर्टलवर तुम्ही पाठवा. Bolseva तुमच्यावतीने दाखल करत नाही.",
   "numberLabel": "क्रमांक",
   "portalLabel": "पोर्टल",
   "remindOn": "{date} पर्यंत आठवण करू",

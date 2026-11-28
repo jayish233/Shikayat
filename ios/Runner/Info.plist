@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Shikayat</string>
+	<string>Bolseva</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -27,9 +27,9 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Shikayat listens when you choose to speak a complaint.</string>
+	<string>Bolseva listens when you choose to speak a complaint.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>Shikayat turns your speech into a complaint in your language.</string>
+	<string>Bolseva turns your speech into a complaint in your language.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

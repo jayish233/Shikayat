@@ -10,7 +10,7 @@ class AppLocalizationsTe extends AppLocalizations {
   AppLocalizationsTe([String locale = 'te']) : super(locale);
 
   @override
-  String get appTitle => 'Shikayat';
+  String get appTitle => 'Bolseva';
 
   @override
   String get chooseLanguageTitle => 'మీ భాషను ఎంచుకోండి';
@@ -105,7 +105,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get savedBody =>
-      'ఈ ఫోన్‌లో సేవ్ అయింది. పోర్టల్‌లో మీరే పంపండి. Shikayat మీ తరపున దాఖలు చేయదు.';
+      'ఈ ఫోన్‌లో సేవ్ అయింది. పోర్టల్‌లో మీరే పంపండి. Bolseva మీ తరపున దాఖలు చేయదు.';
 
   @override
   String get numberLabel => 'నంబర్';

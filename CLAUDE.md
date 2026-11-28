@@ -3,7 +3,7 @@
 Instructions for AI coding assistants (Claude Code, Cursor) working on this repo. Read this first, then `PRD.md`, `ARCHITECTURE.md` and `DESIGN.md`.
 
 ## What we're building
-**Shikayat** is a voice-first Flutter app that lets Indian citizens file civic and government complaints (water, garbage, roads, streetlights, ration card, Aadhaar, pension…) by **speaking in their own language**. The app transcribes, structures, routes, drafts a formal complaint, tracks status, and drafts appeals when complaints go overdue.
+**Bolseva** is a voice-first Flutter app that lets Indian citizens file civic and government complaints (water, garbage, roads, streetlights, ration card, Aadhaar, pension…) by **speaking in their own language**. The app transcribes, structures, routes, drafts a formal complaint, tracks status, and drafts appeals when complaints go overdue.
 
 Built for the **Scaler × Wispr Flow "India Runs on Voice"** hackathon (Civic services track). Round 2 build deadline: **29 Nov 2026**.
 
@@ -65,7 +65,7 @@ supabase functions deploy <name>
 
 ## Task: judge startup checklist (28 Nov 2026)
 
-Judges clone the public repo and run `docker compose up`. They then open the published port in a browser. If that page is not the Shikayat main screen, the build stops. Fix the open items below. Do not commit `dart_defines.json`, `supabase/functions/.env`, or any service-role key.
+Judges clone the public repo and run `docker compose up`. They then open the published port in a browser. If that page is not the Bolseva main screen, the build stops. Fix the open items below. Do not commit `dart_defines.json`, `supabase/functions/.env`, or any service-role key.
 
 Checked against https://github.com/jayish233/Shikayat. Items 2–5 fixed locally on 28 Nov 2026; push to GitHub so the public repo matches:
 
@@ -80,7 +80,7 @@ Checked against https://github.com/jayish233/Shikayat. Items 2–5 fixed locally
 
 **Do this:**
 
-1. Serve the real app from Docker on port 3000 (`ports: - "3000:3000"`). `http://localhost:3000` must be the Shikayat language / home screen, not the Flutter demo counter, not Supabase Studio, and not an nginx welcome page.
+1. Serve the real app from Docker on port 3000 (`ports: - "3000:3000"`). `http://localhost:3000` must be the Bolseva language / home screen, not the Flutter demo counter, not Supabase Studio, and not an nginx welcome page.
 2. That screen must come up when `SARVAM_API_KEY` and `LLM_API_KEY` are unset. Keep the on-device speech fallback and the local complaint extractor. Do not block startup on those keys.
 3. Add a root `.env.example` with placeholder names only (`SARVAM_API_KEY=`, `LLM_API_KEY=`, `SUPABASE_URL=`, `SUPABASE_ANON_KEY=`). The stack and the UI must still start if the judge never copies it to `.env`.
 4. Keep `docker compose up` as the only command a judge needs. Phone `flutter run` can stay documented for the live demo, but it cannot be required for the port check.
@@ -88,7 +88,7 @@ Checked against https://github.com/jayish233/Shikayat. Items 2–5 fixed locally
 
 **Status: done 28 Nov 2026** (verified from a clean clone; see README "Run with Docker").
 
-**Done when:** from a clean clone, with no `.env` and no API keys, `docker compose up` prints that the app is on port 3000, and that URL shows the Shikayat main screen.
+**Done when:** from a clean clone, with no `.env` and no API keys, `docker compose up` prints that the app is on port 3000, and that URL shows the Bolseva main screen.
 
 ## Coding conventions
 - Feature-first folders; each feature has `view/`, `controller/` (Riverpod Notifier), `widgets/`.

@@ -109,7 +109,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'Shikayat'**
+  /// **'Bolseva'**
   String get appTitle;
 
   /// No description provided for @chooseLanguageTitle.
@@ -289,7 +289,7 @@ abstract class AppLocalizations {
   /// No description provided for @savedBody.
   ///
   /// In en, this message translates to:
-  /// **'Saved on this phone. Send it on the portal yourself — we will keep you posted. Shikayat does not file it for you.'**
+  /// **'Saved on this phone. Send it on the portal yourself — we will keep you posted. Bolseva does not file it for you.'**
   String get savedBody;
 
   /// No description provided for @numberLabel.

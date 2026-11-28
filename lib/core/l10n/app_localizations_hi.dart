@@ -10,7 +10,7 @@ class AppLocalizationsHi extends AppLocalizations {
   AppLocalizationsHi([String locale = 'hi']) : super(locale);
 
   @override
-  String get appTitle => 'शिकायत';
+  String get appTitle => 'Bolseva';
 
   @override
   String get chooseLanguageTitle => 'अपनी भाषा चुनिए';
@@ -104,7 +104,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get savedBody =>
-      'इस फ़ोन पर सेव हो गई। अब पोर्टल पर आप भेजिए — हम आगे की खबर देते रहेंगे। शिकायत ऐप खुद पोर्टल पर दर्ज नहीं करता।';
+      'इस फ़ोन पर सेव हो गई। अब पोर्टल पर आप भेजिए — हम आगे की खबर देते रहेंगे। Bolseva खुद पोर्टल पर दर्ज नहीं करता।';
 
   @override
   String get numberLabel => 'नंबर';

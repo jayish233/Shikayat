@@ -1,6 +1,6 @@
 {
   "@@locale": "bn",
-  "appTitle": "Shikayat",
+  "appTitle": "Bolseva",
   "chooseLanguageTitle": "আপনার ভাষা বাছুন",
   "chooseLanguageHint": "ট্যাপ করুন বা বলুন",
   "orJustSay": "অথবা বলুন: “আমি বাংলা চাই”",
@@ -30,7 +30,7 @@
   "yesSend": "হ্যাঁ, পাঠান",
   "orSayYesNo": "অথবা বলুন “হ্যাঁ” / “না”",
   "savedTitle": "অভিযোগ তৈরি!",
-  "savedBody": "এই ফোনে সেভ হয়েছে। পোর্টালে আপনি পাঠান। Shikayat নিজে দাখিল করে না।",
+  "savedBody": "এই ফোনে সেভ হয়েছে। পোর্টালে আপনি পাঠান। Bolseva নিজে দাখিল করে না।",
   "numberLabel": "নম্বর",
   "portalLabel": "পোর্টাল",
   "remindOn": "{date} এর মধ্যে মনে করিয়ে দেব",

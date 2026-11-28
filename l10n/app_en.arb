@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appTitle": "Shikayat",
+  "appTitle": "Bolseva",
   "chooseLanguageTitle": "Choose your language",
   "chooseLanguageHint": "Tap or speak",
   "orJustSay": "Or just say: “I want Hindi”",
@@ -40,7 +40,7 @@
   "yesSend": "Yes, send",
   "orSayYesNo": "Or say “yes” / “no”",
   "savedTitle": "Your complaint is ready!",
-  "savedBody": "Saved on this phone. Send it on the portal yourself — we will keep you posted. Shikayat does not file it for you.",
+  "savedBody": "Saved on this phone. Send it on the portal yourself — we will keep you posted. Bolseva does not file it for you.",
   "numberLabel": "Number",
   "portalLabel": "Portal",
   "remindOn": "We will remind you by {date}",
