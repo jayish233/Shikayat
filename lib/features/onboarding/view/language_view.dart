@@ -80,7 +80,7 @@ class _LanguageViewState extends ConsumerState<LanguageView> {
     final l10n = AppLocalizations.of(context);
     return Scaffold(
       body: SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.all(20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -91,30 +91,31 @@ class _LanguageViewState extends ConsumerState<LanguageView> {
               const SizedBox(height: 8),
               Text(l10n.chooseLanguageHint, style: ShText.body.copyWith(color: ShColors.mutedForeground)),
               const SizedBox(height: 16),
-              Expanded(
-                child: GridView.count(
-                  crossAxisCount: 2,
-                  mainAxisSpacing: 12,
-                  crossAxisSpacing: 12,
-                  childAspectRatio: 1.35,
-                  children: [
-                    for (final option in languages)
-                      ShCard(
-                        color: _selected == option.code ? ShColors.primarySoft : Colors.white,
-                        borderColor: _selected == option.code ? ShColors.primary : ShColors.border,
-                        onTap: () => _pick(option),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text(option.nativeName, style: ShText.h2),
-                            Text(option.englishName, style: ShText.body.copyWith(color: ShColors.mutedForeground)),
-                          ],
-                        ),
+              GridView.count(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                crossAxisCount: 2,
+                mainAxisSpacing: 12,
+                crossAxisSpacing: 12,
+                childAspectRatio: 1.7,
+                children: [
+                  for (final option in languages)
+                    ShCard(
+                      color: _selected == option.code ? ShColors.primarySoft : Colors.white,
+                      borderColor: _selected == option.code ? ShColors.primary : ShColors.border,
+                      onTap: () => _pick(option),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(option.nativeName, style: shScriptTitle(option.code)),
+                          Text(option.englishName, style: ShText.body.copyWith(color: ShColors.mutedForeground)),
+                        ],
                       ),
-                  ],
-                ),
+                    ),
+                ],
               ),
+              const SizedBox(height: 16),
               Text(l10n.orJustSay, style: ShText.body.copyWith(color: ShColors.mutedForeground)),
               const SizedBox(height: 12),
               Center(

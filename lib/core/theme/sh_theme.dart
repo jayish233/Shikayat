@@ -32,6 +32,21 @@ abstract final class ShText {
   static const mono = TextStyle(fontSize: 16, fontWeight: FontWeight.w500, fontFamily: 'monospace');
 }
 
+/// Native language name. Each script needs its own face on web, where a
+/// Devanagari theme font does not draw Tamil, Bengali, or Telugu.
+TextStyle shScriptTitle(String code) {
+  const base = ShText.h2;
+  if (isFlutterTest) return base.copyWith(color: ShColors.foreground);
+  final face = switch (code) {
+    'ta' => GoogleFonts.notoSansTamil,
+    'bn' => GoogleFonts.notoSansBengali,
+    'te' => GoogleFonts.notoSansTelugu,
+    'en' => GoogleFonts.inter,
+    _ => GoogleFonts.notoSansDevanagari,
+  };
+  return face(textStyle: base, color: ShColors.foreground);
+}
+
 ThemeData shTheme(String locale) {
   final base = ThemeData(
     useMaterial3: true,
