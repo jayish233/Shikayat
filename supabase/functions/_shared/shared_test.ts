@@ -96,3 +96,20 @@ Deno.test("validAppeal: rejects an LLM appeal that drops the reference id", () =
   assertEquals(validAppeal({ appeal_en: "Appeal", appeal_local: "अपील" }, facts.reference_id), null);
   assert(validAppeal({ appeal_en: `Re ${facts.reference_id}`, appeal_local: `${facts.reference_id}` }, facts.reference_id));
 });
+
+Deno.test("validateExtracted: water outage asks lane-or-home unless known or skipped", () => {
+  const r = validateExtracted(good, "hi");
+  assertEquals(r?.missing_fields, ["scope"]);
+  assertEquals(r?.follow_up_question_local, "क्या पूरी गली में पानी नहीं आ रहा, या सिर्फ़ आपके घर में?");
+  assertEquals(validateExtracted({ ...good, scope: "lane" }, "hi")?.missing_fields, []);
+  assertEquals(validateExtracted(good, "hi", ["scope"])?.missing_fields, []);
+  assertEquals(validateExtracted({ ...good, category: "roads", scope: "lane" }, "hi")?.scope, null);
+});
+
+Deno.test("validateExtracted: a skipped field is never asked again", () => {
+  const raw = { ...good, scope: "home", missing_fields: ["location_text", "since_when"], follow_up_question_local: "कहाँ?" };
+  const r = validateExtracted(raw, "hi", ["location_text"]);
+  assertEquals(r?.missing_fields, ["since_when"]);
+  assertEquals(r?.follow_up_question_local, "यह कब से हो रहा है?");
+  assertEquals(validateExtracted(raw, "hi")?.follow_up_question_local, "कहाँ?"); // model's own question kept
+});

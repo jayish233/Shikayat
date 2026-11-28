@@ -21,7 +21,7 @@ class LlmService {
   }) async {
     final table = await ref.read(routingTableProvider.future);
     if (ref.read(supabaseReadyProvider)) {
-      final remote = await _remote(transcript, language, answers);
+      final remote = await _remote(transcript, language, answers, skipped);
       if (remote != null) return remote;
     }
     return LocalComplaintAnalyzer(table).analyze(
@@ -36,6 +36,7 @@ class LlmService {
     String transcript,
     String language,
     List<String> answers,
+    Set<String> skipped,
   ) async {
     for (var attempt = 0; attempt < 2; attempt++) {
       try {
@@ -45,6 +46,7 @@ class LlmService {
             'transcript': transcript,
             'language': language,
             'answers': answers,
+            'skipped': skipped.toList(),
           },
         );
         final data = response.data;

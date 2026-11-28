@@ -33,6 +33,8 @@ Project **Shikayat** (`mtagkfexqxyphrvlrbez`): all 3 migrations pushed (seed ski
 
 Smoke test passed against the hosted project: anonymous sign-in, `routing_rules` read through RLS, `analyze-complaint` on the PRD demo sentence in 2.8s (Gemini JSON mode works; routed to Delhi Jal Board), `check-escalations`.
 
+**Redeployed 28 Nov 2026** (all 5 functions): CORS echoes the browser's requested headers; `analyze-complaint` answers `not_configured` without an LLM key, always asks the PRD demo follow-up for a water outage ("whole lane or only your home?"), and never re-asks a question the user skipped (the app now sends `skipped`). Verified on hosted: demo sentence → 1 follow-up → "poori gali" → no more questions, complaint says "entire lane"; skipping goes straight to the summary.
+
 To redeploy after changes:
 ```bash
 supabase db push --remote --yes

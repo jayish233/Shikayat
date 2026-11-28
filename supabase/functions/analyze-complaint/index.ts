@@ -20,11 +20,14 @@ serve("analyze-complaint", async (req, body) => {
     .filter((a): a is string => typeof a === "string")
     .slice(0, 3)
     .map((a) => a.slice(0, MAX_ANSWER));
+  const skipped = (Array.isArray(body.skipped) ? body.skipped : [])
+    .filter((f): f is string => typeof f === "string")
+    .slice(0, 4);
 
   // Start the routing lookup while the LLM thinks; it's cached after the first call anyway.
   const rulesPromise = loadRules(client);
-  const raw = await chatJson(SYSTEM_PROMPT, { transcript, language, answers, categories: CATEGORIES });
-  const extracted = validateExtracted(raw, language);
+  const raw = await chatJson(SYSTEM_PROMPT, { transcript, language, answers, skipped, categories: CATEGORIES });
+  const extracted = validateExtracted(raw, language, skipped);
   const rules = await rulesPromise.catch(() => null);
   if (!extracted) return envelope(null, "invalid_llm", 502); // client retries once, then asks the user to repeat
   if (!rules) return envelope(null, "routing_unavailable", 503);
