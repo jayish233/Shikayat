@@ -4,7 +4,7 @@ import '../theme/sh_theme.dart';
 
 /// Speech-bubble mark and the Bolseva name. Long-press opens the hidden demo.
 class ShLogo extends StatelessWidget {
-  const ShLogo({super.key, this.height = 40, this.onLongPress});
+  const ShLogo({super.key, this.height = 56, this.onLongPress});
 
   final double height;
   final VoidCallback? onLongPress;
