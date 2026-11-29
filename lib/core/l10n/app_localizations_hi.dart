@@ -16,16 +16,17 @@ class AppLocalizationsHi extends AppLocalizations {
   String get chooseLanguageTitle => 'अपनी भाषा चुनिए';
 
   @override
-  String get chooseLanguageHint => 'टैप करें या बोलें';
+  String get chooseLanguageHint =>
+      'Choose your language · टैप करें, नाम सुनाई देगा';
 
   @override
-  String get orJustSay => 'या बस बोलिए: “मुझे हिंदी चाहिए”';
+  String get orJustSay => 'बोलकर भाषा चुनें';
 
   @override
   String get continueLabel => 'आगे बढ़ें';
 
   @override
-  String get greeting => 'नमस्ते! अपनी शिकायत बोलिए, हम सही जगह पहुँचाएँगे।';
+  String get greeting => 'नमस्ते';
 
   @override
   String get homeTitle => 'अपनी शिकायत बोलिए';
@@ -94,7 +95,49 @@ class AppLocalizationsHi extends AppLocalizations {
   String get noLabel => 'नहीं';
 
   @override
-  String get yesSend => 'हाँ, भेजो';
+  String get yesSend => 'हाँ, भेजें';
+
+  @override
+  String get startSpeaking => 'बोलना शुरू करें';
+
+  @override
+  String get recentComplaints => 'हाल की शिकायतें';
+
+  @override
+  String get seeAll => 'सब देखें';
+
+  @override
+  String get tabHome => 'होम';
+
+  @override
+  String get tabComplaints => 'शिकायतें';
+
+  @override
+  String get tabHelp => 'मदद';
+
+  @override
+  String get securityCheck => 'सुरक्षा जाँच';
+
+  @override
+  String get copyNumber => 'नंबर कॉपी करें';
+
+  @override
+  String get sendOnPortal => 'पोर्टल पर भेजें';
+
+  @override
+  String get wholeLane => 'पूरी गली';
+
+  @override
+  String get onlyHome => 'सिर्फ़ मेरा घर';
+
+  @override
+  String get listenStatus => 'हाल सुनें';
+
+  @override
+  String get cancelLabel => 'रद्द करें';
+
+  @override
+  String get recordingLabel => 'रिकॉर्ड हो रहा है';
 
   @override
   String get orSayYesNo => 'या बोलिए “हाँ” / “नहीं”';

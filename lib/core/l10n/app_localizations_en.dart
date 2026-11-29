@@ -16,17 +16,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chooseLanguageTitle => 'Choose your language';
 
   @override
-  String get chooseLanguageHint => 'Tap or speak';
+  String get chooseLanguageHint =>
+      'Choose your language · tap, and you\'ll hear the name';
 
   @override
-  String get orJustSay => 'Or just say: “I want Hindi”';
+  String get orJustSay => 'Or choose by speaking';
 
   @override
   String get continueLabel => 'Continue';
 
   @override
-  String get greeting =>
-      'Hello! Say your complaint and we will send it to the right place.';
+  String get greeting => 'Hello';
 
   @override
   String get homeTitle => 'Say your complaint';
@@ -96,6 +96,48 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get yesSend => 'Yes, send';
+
+  @override
+  String get startSpeaking => 'Start speaking';
+
+  @override
+  String get recentComplaints => 'Recent complaints';
+
+  @override
+  String get seeAll => 'See all';
+
+  @override
+  String get tabHome => 'Home';
+
+  @override
+  String get tabComplaints => 'Complaints';
+
+  @override
+  String get tabHelp => 'Help';
+
+  @override
+  String get securityCheck => 'Safety check';
+
+  @override
+  String get copyNumber => 'Copy number';
+
+  @override
+  String get sendOnPortal => 'Send on the portal';
+
+  @override
+  String get wholeLane => 'Whole lane';
+
+  @override
+  String get onlyHome => 'Only my home';
+
+  @override
+  String get listenStatus => 'Hear the update';
+
+  @override
+  String get cancelLabel => 'Cancel';
+
+  @override
+  String get recordingLabel => 'Recording';
 
   @override
   String get orSayYesNo => 'Or say “yes” / “no”';

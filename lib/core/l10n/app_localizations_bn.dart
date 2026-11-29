@@ -98,6 +98,48 @@ class AppLocalizationsBn extends AppLocalizations {
   String get yesSend => 'হ্যাঁ, পাঠান';
 
   @override
+  String get startSpeaking => 'Start speaking';
+
+  @override
+  String get recentComplaints => 'Recent complaints';
+
+  @override
+  String get seeAll => 'See all';
+
+  @override
+  String get tabHome => 'Home';
+
+  @override
+  String get tabComplaints => 'Complaints';
+
+  @override
+  String get tabHelp => 'Help';
+
+  @override
+  String get securityCheck => 'Safety check';
+
+  @override
+  String get copyNumber => 'Copy number';
+
+  @override
+  String get sendOnPortal => 'Send on the portal';
+
+  @override
+  String get wholeLane => 'Whole lane';
+
+  @override
+  String get onlyHome => 'Only my home';
+
+  @override
+  String get listenStatus => 'Hear the update';
+
+  @override
+  String get cancelLabel => 'Cancel';
+
+  @override
+  String get recordingLabel => 'Recording';
+
+  @override
   String get orSayYesNo => 'অথবা বলুন “হ্যাঁ” / “না”';
 
   @override
