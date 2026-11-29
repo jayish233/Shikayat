@@ -24,17 +24,22 @@ class EmergencyView extends ConsumerWidget {
     }
 
     return Scaffold(
-      backgroundColor: ShColors.destructiveDeep,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(l10n.emergencyTitle, style: ShText.display.copyWith(color: Colors.white)),
+              Text(l10n.securityCheck, style: ShText.label.copyWith(color: ShColors.destructiveDeep)),
+              const SizedBox(height: 8),
+              Text(l10n.emergencyTitle, style: ShText.display),
               const SizedBox(height: 12),
               Container(
-                decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12)),
+                decoration: BoxDecoration(
+                  color: ShColors.destructiveSoft,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: ShColors.destructiveDeep),
+                ),
                 child: SpeakBar(text: l10n.emergencyBody, locale: locale),
               ),
               const Spacer(),

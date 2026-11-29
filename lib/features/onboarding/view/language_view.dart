@@ -127,7 +127,10 @@ class _LanguageViewState extends ConsumerState<LanguageView> {
               ),
               ShButton(
                 label: l10n.continueLabel,
-                onPressed: () => ref.read(settingsProvider.notifier).confirmLanguage(_selected),
+                onPressed: () async {
+                  await ref.read(settingsProvider.notifier).confirmLanguage(_selected);
+                  if (context.mounted) context.go('/');
+                },
               ),
             ],
           ),

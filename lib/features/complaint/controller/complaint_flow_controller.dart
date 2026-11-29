@@ -75,6 +75,13 @@ class ComplaintFlowController extends Notifier<ComplaintFlowState> {
     await _onTranscript(text);
   }
 
+  /// A tapped answer, such as “whole lane”, uses the same path as a spoken one.
+  Future<void> answerFollowUp(String text) async {
+    await ref.read(sttServiceProvider).stop();
+    state = state.copyWith(purpose: ListenPurpose.followUp);
+    await _onTranscript(text);
+  }
+
   Future<void> _onTranscript(String transcript) async {
     final text = transcript.trim();
     if (state.purpose == ListenPurpose.confirm) {

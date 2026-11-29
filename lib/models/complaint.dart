@@ -200,8 +200,8 @@ String newReferenceId(DateTime now) {
       .toRadixString(16)
       .padLeft(4, '0')
       .toUpperCase();
-  return 'SHK-$y$m$d-$suffix';
+  return 'BLS-$y$m$d-$suffix';
 }
 
-/// Reference ids look like SHK-261127-0042.
-final referenceIdPattern = RegExp(r'^SHK-\d{6}-[0-9A-F]{4}$');
+/// Reference ids look like BLS-261127-0042. Older saves still use SHK-.
+final referenceIdPattern = RegExp(r'^(BLS|SHK)-\d{6}-[0-9A-F]{4}$');

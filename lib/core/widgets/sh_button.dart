@@ -2,6 +2,35 @@ import 'package:flutter/material.dart';
 
 import '../theme/sh_theme.dart';
 
+/// 44dp header control from the design board (back, replay, cancel).
+class ShIconButton extends StatelessWidget {
+  const ShIconButton({super.key, required this.icon, required this.label, required this.onPressed});
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: label,
+      child: Material(
+        color: Colors.white,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+          side: const BorderSide(color: ShColors.border),
+        ),
+        child: InkWell(
+          onTap: onPressed,
+          borderRadius: BorderRadius.circular(12),
+          child: SizedBox(width: 44, height: 44, child: Icon(icon, size: 20, color: ShColors.foreground)),
+        ),
+      ),
+    );
+  }
+}
+
 enum ShButtonVariant { primary, secondary, outline, ghost, destructive }
 
 class ShButton extends StatelessWidget {
@@ -49,7 +78,7 @@ class ShButton extends StatelessWidget {
               borderRadius: BorderRadius.circular(12),
               side: side,
             ),
-            textStyle: ShText.label.copyWith(fontSize: 18),
+            textStyle: ShText.label,
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
