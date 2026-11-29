@@ -35,7 +35,6 @@ final routerProvider = Provider<GoRouter>((ref) {
       final path = state.matchedLocation;
       if (path == '/demo' || path == '/emergency') return null;
       if (!settings.languageChosen && path != '/language') return '/language';
-      if (settings.languageChosen && path == '/language') return '/';
       return null;
     },
     routes: [

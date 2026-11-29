@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/category_style.dart';
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/theme/sh_theme.dart';
 import '../../../core/widgets/confirm_pair.dart';
+import '../../../core/widgets/sh_button.dart';
 import '../../../core/widgets/sh_card.dart';
 import '../../../core/widgets/speak_bar.dart';
 import '../../../models/enums.dart';
@@ -43,7 +45,14 @@ class _SummaryViewState extends ConsumerState<SummaryView> {
         child: ListView(
           padding: const EdgeInsets.all(20),
           children: [
-            Text(l10n.summaryEyebrow, style: ShText.label.copyWith(color: ShColors.mutedForeground)),
+            Row(
+              children: [
+                ShIconButton(icon: LucideIcons.arrowLeft, label: l10n.cancelLabel, onPressed: () => context.go('/')),
+                const SizedBox(width: 12),
+                Expanded(child: Text(l10n.summaryEyebrow, style: ShText.h2)),
+              ],
+            ),
+            const SizedBox(height: 12),
             SpeakBar(text: analysis.spokenSummaryLocal, locale: locale),
             const SizedBox(height: 8),
             ShCard(
@@ -58,6 +67,18 @@ class _SummaryViewState extends ConsumerState<SummaryView> {
                     ],
                   ),
                   const SizedBox(height: 12),
+                  if (analysis.urgency.name != 'normal')
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                          decoration: BoxDecoration(color: ShColors.warningTint, borderRadius: BorderRadius.circular(99)),
+                          child: Text(analysis.urgency.name, style: ShText.label.copyWith(color: ShColors.warning)),
+                        ),
+                      ),
+                    ),
                   _row(l10n.departmentLabel, analysis.department),
                   _row(l10n.placeLabel, analysis.locationText ?? l10n.notSaid),
                   _row(l10n.sinceLabel, analysis.sinceWhen ?? l10n.notSaid),

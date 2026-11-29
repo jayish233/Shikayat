@@ -74,10 +74,10 @@ void main() {
     expect(isSkipPhrase('पता नहीं'), isTrue);
   });
 
-  test('reference ids match SHK-YYMMDD-XXXX', () {
+  test('reference ids match BLS-YYMMDD-XXXX', () {
     final id = newReferenceId(DateTime(2026, 11, 27, 12));
     expect(referenceIdPattern.hasMatch(id), isTrue);
-    expect(id, startsWith('SHK-261127-'));
+    expect(id, startsWith('BLS-261127-'));
   });
 
   test('appeal cites the original reference, date and department', () {

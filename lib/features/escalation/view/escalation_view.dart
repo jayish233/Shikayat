@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/theme/sh_theme.dart';
 import '../../../core/widgets/confirm_pair.dart';
+import '../../../core/widgets/sh_button.dart';
 import '../../../core/widgets/sh_card.dart';
 import '../../../core/widgets/speak_bar.dart';
 import '../../../core/widgets/status_timeline.dart';
@@ -36,7 +38,14 @@ class EscalationView extends ConsumerWidget {
             child: ListView(
               padding: const EdgeInsets.all(20),
               children: [
-                Text(item.titleFor(locale), style: ShText.h1),
+                Row(
+                  children: [
+                    ShIconButton(icon: LucideIcons.arrowLeft, label: l10n.cancelLabel, onPressed: () => context.go('/complaints')),
+                    const SizedBox(width: 12),
+                    Expanded(child: Text(item.titleFor(locale), style: ShText.h2)),
+                  ],
+                ),
+                const SizedBox(height: 8),
                 Text(item.referenceId, style: ShText.mono),
                 const SizedBox(height: 8),
                 ShCard(

@@ -121,13 +121,13 @@ abstract class AppLocalizations {
   /// No description provided for @chooseLanguageHint.
   ///
   /// In en, this message translates to:
-  /// **'Tap or speak'**
+  /// **'Choose your language · tap, and you\'ll hear the name'**
   String get chooseLanguageHint;
 
   /// No description provided for @orJustSay.
   ///
   /// In en, this message translates to:
-  /// **'Or just say: “I want Hindi”'**
+  /// **'Or choose by speaking'**
   String get orJustSay;
 
   /// No description provided for @continueLabel.
@@ -139,7 +139,7 @@ abstract class AppLocalizations {
   /// No description provided for @greeting.
   ///
   /// In en, this message translates to:
-  /// **'Hello! Say your complaint and we will send it to the right place.'**
+  /// **'Hello'**
   String get greeting;
 
   /// No description provided for @homeTitle.
@@ -273,6 +273,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Yes, send'**
   String get yesSend;
+
+  /// No description provided for @startSpeaking.
+  ///
+  /// In en, this message translates to:
+  /// **'Start speaking'**
+  String get startSpeaking;
+
+  /// No description provided for @recentComplaints.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent complaints'**
+  String get recentComplaints;
+
+  /// No description provided for @seeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get seeAll;
+
+  /// No description provided for @tabHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get tabHome;
+
+  /// No description provided for @tabComplaints.
+  ///
+  /// In en, this message translates to:
+  /// **'Complaints'**
+  String get tabComplaints;
+
+  /// No description provided for @tabHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get tabHelp;
+
+  /// No description provided for @securityCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety check'**
+  String get securityCheck;
+
+  /// No description provided for @copyNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy number'**
+  String get copyNumber;
+
+  /// No description provided for @sendOnPortal.
+  ///
+  /// In en, this message translates to:
+  /// **'Send on the portal'**
+  String get sendOnPortal;
+
+  /// No description provided for @wholeLane.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole lane'**
+  String get wholeLane;
+
+  /// No description provided for @onlyHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Only my home'**
+  String get onlyHome;
+
+  /// No description provided for @listenStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Hear the update'**
+  String get listenStatus;
+
+  /// No description provided for @cancelLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancelLabel;
+
+  /// No description provided for @recordingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording'**
+  String get recordingLabel;
 
   /// No description provided for @orSayYesNo.
   ///

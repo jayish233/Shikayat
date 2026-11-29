@@ -30,19 +30,25 @@ class SuccessView extends ConsumerWidget {
         child: ListView(
           padding: const EdgeInsets.all(20),
           children: [
-            const Icon(LucideIcons.checkCircle2, color: ShColors.success, size: 72),
+            Center(
+              child: Container(
+                width: 72,
+                height: 72,
+                decoration: const BoxDecoration(color: ShColors.successTint, shape: BoxShape.circle),
+                child: const Icon(LucideIcons.checkCircle2, color: ShColors.success, size: 40),
+              ),
+            ),
             const SizedBox(height: 12),
-            Text(l10n.savedTitle, style: ShText.h1),
+            Text(l10n.savedTitle, style: ShText.display, textAlign: TextAlign.center),
             SpeakBar(text: l10n.savedBody, locale: locale),
             const SizedBox(height: 8),
             ShCard(
               child: Row(
                 children: [
-                  Expanded(child: Text(saved.referenceId, style: ShText.mono.copyWith(fontSize: 20))),
-                  IconButton(
+                  Expanded(child: Text(saved.referenceId, style: ShText.mono.copyWith(fontSize: 20, color: ShColors.foreground))),
+                  TextButton(
                     onPressed: () => copyAndToast(context, saved.referenceId, l10n.copied),
-                    icon: const Icon(LucideIcons.copy),
-                    style: IconButton.styleFrom(minimumSize: const Size(56, 56)),
+                    child: Text(l10n.copyNumber, style: ShText.label.copyWith(color: ShColors.primary)),
                   ),
                 ],
               ),
@@ -59,7 +65,7 @@ class SuccessView extends ConsumerWidget {
             ),
             const SizedBox(height: 12),
             ShButton(
-              label: l10n.openPortal,
+              label: l10n.sendOnPortal,
               variant: ShButtonVariant.outline,
               onPressed: () async {
                 final opened = await openExternal(Uri.parse(saved.portalUrl ?? 'https://pgportal.gov.in/'));

@@ -9,7 +9,7 @@ import '../../../core/theme/sh_theme.dart';
 import '../../../core/widgets/mic_button.dart';
 import '../../../core/widgets/sh_badge.dart';
 import '../../../core/widgets/sh_card.dart';
-import '../../../core/widgets/speak_bar.dart';
+import '../../../core/widgets/sh_tab_bar.dart';
 import '../../../models/complaint.dart';
 import '../../../models/enums.dart';
 import '../../../services/complaint_repository.dart';
@@ -73,25 +73,17 @@ class _MyComplaintsViewState extends ConsumerState<MyComplaintsView> {
     final open = all.where((item) => item.status.isOpen).length;
     final resolved = all.length - open;
     return Scaffold(
-      body: SafeArea(
-        child: Column(
-          children: [
-            Expanded(
+      body: Column(
+        children: [
+          Expanded(
+            child: SafeArea(
+              bottom: false,
               child: ListView(
-                padding: const EdgeInsets.all(20),
+                padding: const EdgeInsets.fromLTRB(20, 16, 20, 12),
                 children: [
-                  Row(
-                    children: [
-                      IconButton(
-                        onPressed: () => context.go('/'),
-                        icon: const Icon(Icons.arrow_back),
-                        style: IconButton.styleFrom(minimumSize: const Size(56, 56)),
-                      ),
-                      Expanded(child: Text(l10n.myComplaints, style: ShText.h1)),
-                    ],
-                  ),
-                  SpeakBar(text: l10n.askStatus, locale: locale, autoplay: false),
-                  const SizedBox(height: 8),
+                  Text(l10n.myComplaints, style: ShText.h1),
+                  Text('${l10n.filterAll} ${all.length}', style: ShText.body.copyWith(color: ShColors.mutedForeground)),
+                  const SizedBox(height: 12),
                   Wrap(
                     spacing: 8,
                     children: [
@@ -108,14 +100,15 @@ class _MyComplaintsViewState extends ConsumerState<MyComplaintsView> {
                 ],
               ),
             ),
-            Text(l10n.askStatus, style: ShText.body.copyWith(color: ShColors.mutedForeground), textAlign: TextAlign.center),
-            MicButton(
-              visual: _listening ? MicVisual.listening : MicVisual.idle,
-              label: l10n.askStatus,
-              onPressed: _ask,
-            ),
-          ],
-        ),
+          ),
+          Text(l10n.askStatus, style: ShText.body.copyWith(color: ShColors.mutedForeground), textAlign: TextAlign.center),
+          MicButton(
+            visual: _listening ? MicVisual.listening : MicVisual.idle,
+            label: l10n.askStatus,
+            onPressed: _ask,
+          ),
+          const ShTabBar(current: 'complaints'),
+        ],
       ),
     );
   }

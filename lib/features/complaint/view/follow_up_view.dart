@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/category_style.dart';
 import '../../../core/l10n/app_localizations.dart';
@@ -27,6 +29,7 @@ class FollowUpView extends ConsumerWidget {
     final current = (flow.followUpsAsked + 1).clamp(1, 3);
     final total = flow.followUpsAsked >= 2 ? 3 : 2;
     final listening = flow.step == ComplaintFlowStep.recording;
+    final scope = _isScopeQuestion(question);
     return Scaffold(
       body: SafeArea(
         child: Padding(
@@ -34,8 +37,18 @@ class FollowUpView extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(l10n.questionProgress(current, total), style: ShText.label.copyWith(color: ShColors.primary)),
-              const SizedBox(height: 8),
+              Row(
+                children: [
+                  ShIconButton(
+                    icon: LucideIcons.arrowLeft,
+                    label: l10n.cancelLabel,
+                    onPressed: () => context.go('/'),
+                  ),
+                  const SizedBox(width: 12),
+                  Text(l10n.questionProgress(current, total), style: ShText.label.copyWith(color: ShColors.primary)),
+                ],
+              ),
+              const SizedBox(height: 16),
               Text(l10n.understood, style: ShText.h1),
               const SizedBox(height: 12),
               Wrap(
@@ -53,6 +66,17 @@ class FollowUpView extends ConsumerWidget {
                 borderColor: ShColors.primaryTint,
                 child: SpeakBar(text: question, locale: locale),
               ),
+              if (scope) ...[
+                const SizedBox(height: 12),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    _answer(l10n.wholeLane, () => ref.read(complaintFlowProvider.notifier).answerFollowUp(l10n.wholeLane)),
+                    _answer(l10n.onlyHome, () => ref.read(complaintFlowProvider.notifier).answerFollowUp(l10n.onlyHome)),
+                  ],
+                ),
+              ],
               const Spacer(),
               if (listening) ...[
                 Waveform(amplitude: flow.amplitude),
@@ -83,6 +107,20 @@ class FollowUpView extends ConsumerWidget {
           ),
         ),
       ),
+    );
+  }
+
+  bool _isScopeQuestion(String question) {
+    final lower = question.toLowerCase();
+    return lower.contains('गली') || lower.contains('lane') || lower.contains('தெரு') || lower.contains('গলি') || lower.contains('వీధ');
+  }
+
+  Widget _answer(String label, VoidCallback onTap) {
+    return ActionChip(
+      label: Text(label, style: ShText.label),
+      onPressed: onTap,
+      backgroundColor: ShColors.primarySoft,
+      side: const BorderSide(color: ShColors.primaryTint),
     );
   }
 
